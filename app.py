@@ -1,6 +1,7 @@
 
 import streamlit as st
 from detector.preprocessing import preprocess_text
+from detector.prediction import predict_text
 
 # ==========================================
 # PAGE CONFIGURATION
@@ -344,6 +345,8 @@ if page == "Dashboard":
     )
 
 
+
+
 # ==========================================
 # TEXT ANALYSIS PAGE
 # ==========================================
@@ -371,17 +374,13 @@ elif page == "Text Analysis":
     if analyze:
 
         if not user_text.strip():
-
             st.warning("INPUT REQUIRED: Please enter text.")
 
         else:
-
             try:
-
                 cleaned_text = preprocess_text(user_text)
 
                 words = cleaned_text.split()
-
                 word_count = len(words)
                 character_count = len(cleaned_text)
 
@@ -408,14 +407,39 @@ elif page == "Text Analysis":
                 with st.expander("VIEW PROCESSED TEXT"):
                     st.code(cleaned_text, language="text")
 
-                st.info(
-                    "These are text statistics only, not an AI "
-                    "detection result. The detection model is "
-                    "not trained yet."
-                )
+                st.markdown("### ◈ DETECTION ENGINE")
+
+                try:
+                    result = predict_text(cleaned_text)
+
+                    prediction = result["prediction"]
+
+                    if prediction == "ai":
+                        st.warning(
+                            "MODEL RESULT: AI-LIKE WRITING PATTERNS"
+                        )
+                    else:
+                        st.success(
+                            "MODEL RESULT: HUMAN-LIKE WRITING PATTERNS"
+                        )
+
+                    st.caption(
+                        "Experimental classification only. "
+                        "This result is not proof of authorship."
+                    )
+
+                except FileNotFoundError:
+                    st.info(
+                        "DETECTION ENGINE: Awaiting trained model. "
+                        "No AI detection result is available yet."
+                    )
+
+                except Exception as error:
+                    st.error(
+                        f"DETECTION ERROR: {error}"
+                    )
 
             except Exception as error:
-
                 st.error(f"PROCESSING ERROR: {error}")
 
 

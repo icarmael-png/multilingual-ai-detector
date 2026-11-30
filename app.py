@@ -506,7 +506,7 @@ elif page == "System Information":
     st.markdown("""
     <div class="panel">
         <p style="color:#51dfff;">PLATFORM NAME</p>
-        <h3>NEUROSCAN</h3>
+        <h3>VERITEXT</h3>
 
         <p style="color:#51dfff;">PROJECT TYPE</p>
         <p>Multilingual AI Text Detection Research</p>

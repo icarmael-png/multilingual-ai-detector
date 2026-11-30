@@ -517,7 +517,10 @@ elif page == "System Information":
         <p>English, Filipino, and Taglish</p>
 
         <p style="color:#51dfff;">DETECTION ENGINE</p>
-        <p>Under development</p>
+       <p>Model A: TF-IDF + Logistic Regression</p>
+<p style="color:#51dfff;">STATUS: TRAINED — EXPERIMENTAL</p>
+<p>Model B: XLM-RoBERTa — NOT TRAINED</p>
+<p>Current training language: English</p>
     </div>
     """, unsafe_allow_html=True)
 

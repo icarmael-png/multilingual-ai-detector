@@ -339,7 +339,7 @@ if page == "Dashboard":
         </div>
         """, unsafe_allow_html=True)
 
-       st.info(
+          st.info(
         "VERITEXT BASELINE MODEL IS TRAINED AND CONNECTED. "
         "Current detection results are experimental and based on English-language training data."
     )

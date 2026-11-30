@@ -8,7 +8,7 @@ from detector.prediction import predict_text
 # ==========================================
 
 st.set_page_config(
-    page_title="NEUROSCAN | AI Intelligence Platform",
+    page_title="VERITEXT | AI Writing Intelligence",
     page_icon="◈",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -228,7 +228,7 @@ hr {
 with st.sidebar:
 
     st.markdown("""
-    <div class="brand">NEUROSCAN ◈</div>
+    <div class="brand">VERITEXT ◈</div>
     <div class="brand-sub">ARTIFICIAL INTELLIGENCE LAB</div>
     """, unsafe_allow_html=True)
 

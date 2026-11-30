@@ -350,12 +350,11 @@ if page == "Dashboard":
 
 
 
+
 # ==========================================
 # TEXT ANALYSIS PAGE
 # ==========================================
-
 elif page == "Text Analysis":
-
     st.markdown("""
     <div class="panel-heading">◈ TEXT INPUT TERMINAL</div>
     """, unsafe_allow_html=True)
@@ -375,25 +374,21 @@ elif page == "Text Analysis":
     )
 
     if analyze:
-
         if not user_text.strip():
             st.warning("INPUT REQUIRED: Please enter text.")
 
         else:
             try:
                 cleaned_text = preprocess_text(user_text)
-
                 words = cleaned_text.split()
                 word_count = len(words)
                 character_count = len(cleaned_text)
-
                 sentence_count = sum(
                     cleaned_text.count(mark)
                     for mark in [".", "!", "?"]
                 )
 
                 st.success("TEXT PREPROCESSING COMPLETE")
-
                 st.markdown("### TEXT DIAGNOSTICS")
 
                 col1, col2, col3 = st.columns(3)
@@ -412,7 +407,7 @@ elif page == "Text Analysis":
 
                 st.markdown("### ◈ DETECTION ENGINE")
 
-                               try:
+                try:
                     result = predict_text(cleaned_text)
                     prediction = result["prediction"]
 
@@ -430,43 +425,35 @@ elif page == "Text Analysis":
                     col1, col2 = st.columns(2)
 
                     with col1:
-                        st.metric("AI-LIKE SCORE", f"{result['ai_score']:.2f}%")
+                        st.metric(
+                            "AI-LIKE SCORE",
+                            f"{result['ai_score']:.2f}%"
+                        )
                         st.progress(result["ai_score"] / 100)
 
                     with col2:
-                        st.metric("HUMAN-LIKE SCORE", f"{result['human_score']:.2f}%")
+                        st.metric(
+                            "HUMAN-LIKE SCORE",
+                            f"{result['human_score']:.2f}%"
+                        )
                         st.progress(result["human_score"] / 100)
 
-        st.markdown("""
-        <div class="panel">
-            <div class="panel-heading">MODEL A</div>
-            <h3 style="color:#dce8f0;">TF-IDF + Logistic Regression</h3>
-            <p style="color:#91aabe;">
-            A lightweight machine-learning baseline
-            for identifying writing patterns.
-            </p>
-            <p style="color:#51dfff;">STATUS: TRAINED — EXPERIMENTAL</p>
-        </div>
-        """, unsafe_allow_html=True)
+                    st.caption(
+                        "Experimental model estimates only. "
+                        "These scores are not proof of authorship."
+                    )
 
-    with col2:
+                except FileNotFoundError:
+                    st.info(
+                        "DETECTION ENGINE: Awaiting trained model. "
+                        "No AI detection result is available yet."
+                    )
 
-        st.markdown("""
-        <div class="panel">
-            <div class="panel-heading">MODEL B</div>
-            <h3 style="color:#dce8f0;">XLM-RoBERTa</h3>
-            <p style="color:#91aabe;">
-            A multilingual transformer model
-            for advanced text classification.
-            </p>
-            <p style="color:#51dfff;">STATUS: NOT TRAINED</p>
-        </div>
-        """, unsafe_allow_html=True)
+                except Exception as error:
+                    st.error(f"DETECTION ERROR: {error}")
 
-    st.warning(
-        "Model comparison will become available after "
-        "both models are trained and evaluated."
-    )
+            except Exception as error:
+                st.error(f"PROCESSING ERROR: {error}")
 
 
 # ==========================================

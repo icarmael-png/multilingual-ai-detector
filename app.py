@@ -261,7 +261,7 @@ with st.sidebar:
 
     st.write("")
 
-    st.caption("NEUROSCAN RESEARCH BUILD 01")
+    st.caption("VERITEXT RESEARCH BUILD 01")
 
 
 # ==========================================
@@ -269,7 +269,7 @@ with st.sidebar:
 # ==========================================
 
 st.markdown("""
-<div class="hero-title">NEUROSCAN</div>
+<div class="hero-title">VERITEXT</div>
 <div class="hero-subtitle">
 MULTILINGUAL AI DETECTION & WRITING INTELLIGENCE PLATFORM
 </div>
@@ -300,7 +300,7 @@ if page == "Dashboard":
     <div class="panel">
         <div class="panel-heading">◈ INTELLIGENCE OVERVIEW</div>
         <p style="color:#b5c9d8; line-height:1.9;">
-        NEUROSCAN is an experimental multilingual text
+        VERITEXT is an experimental multilingual text
         analysis platform designed to investigate linguistic
         patterns associated with human-written and
         AI-generated content.
@@ -454,7 +454,7 @@ elif page == "Model Comparison":
     """, unsafe_allow_html=True)
 
     st.write(
-        "NEUROSCAN will compare two different machine-learning approaches."
+        "VERITEXT will compare two different machine-learning approaches."
     )
 
     col1, col2 = st.columns(2)
@@ -537,7 +537,7 @@ st.divider()
 
 st.markdown("""
 <div class="footer">
-    NEUROSCAN ◈<br>
+    VERITEXT ◈<br>
     MULTILINGUAL AI INTELLIGENCE PLATFORM<br>
     RESEARCH BUILD 01 | EXPERIMENTAL
 </div>

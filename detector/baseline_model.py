@@ -1,45 +1,54 @@
 
-from sklearn.pipeline import Pipeline, FeatureUnion
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.linear_model import LogisticRegression
+from pathlib import Path
+import joblib
+
+from detector.preprocessing import preprocess_text
+
+ROOT = Path(__file__).resolve().parent.parent
+MODEL_FILE = ROOT / "models" / "baseline_model.joblib"
 
 
-def build_baseline_model():
+def predict_text(text: str):
     """
-    Creates a baseline text classification model.
+    Predict whether text resembles human-written
+    or AI-generated examples.
 
-    This model learns patterns from labeled human-written
-    and AI-generated text.
+    Scores are experimental model estimates,
+    not proof of authorship.
     """
 
-    word_features = TfidfVectorizer(
-        analyzer="word",
-        ngram_range=(1, 2),
-        max_features=100000,
-        sublinear_tf=True
-    )
+    if not text or not text.strip():
+        raise ValueError("Please enter some text.")
 
-    character_features = TfidfVectorizer(
-        analyzer="char_wb",
-        ngram_range=(3, 5),
-        max_features=100000,
-        sublinear_tf=True
-    )
+    if not MODEL_FILE.exists():
+        raise FileNotFoundError(
+            "The model has not been trained yet."
+        )
 
-    combined_features = FeatureUnion([
-        ("word_features", word_features),
-        ("character_features", character_features)
-    ])
+    model = joblib.load(MODEL_FILE)
+    cleaned_text = preprocess_text(text)
 
-    classifier = LogisticRegression(
-        max_iter=1000,
-        class_weight="balanced",
-        random_state=42
-    )
+    prediction = model.predict([cleaned_text])[0]
 
-    model = Pipeline([
-        ("features", combined_features),
-        ("classifier", classifier)
-    ])
+    if not hasattr(model, "predict_proba"):
+        raise ValueError(
+            "This model does not support probability predictions."
+        )
 
-    return model
+    probabilities = model.predict_proba([cleaned_text])[0]
+    classes = list(model.classes_)
+
+    if "ai" not in classes or "human" not in classes:
+        raise ValueError(
+            f"Unexpected model labels: {classes}"
+        )
+
+    ai_score = float(probabilities[classes.index("ai")]) * 100
+    human_score = float(probabilities[classes.index("human")]) * 100
+
+    return {
+        "prediction": prediction,
+        "ai_score": round(ai_score, 2),
+        "human_score": round(human_score, 2),
+        "status": "experimental"
+    }

@@ -10,10 +10,8 @@ MODEL_FILE = ROOT / "models" / "baseline_model.joblib"
 
 def predict_text(text: str):
     """
-    Predict whether text resembles examples
-    labeled human or AI in the training dataset.
-
-    This is an experimental classifier, not proof of authorship.
+    Experimental AI/human text classifier.
+    Returns class probabilities when supported by the model.
     """
 
     if not text or not text.strip():
@@ -29,7 +27,23 @@ def predict_text(text: str):
 
     prediction = model.predict([cleaned_text])[0]
 
+    if not hasattr(model, "predict_proba"):
+        raise ValueError(
+            "This model does not support probability estimates."
+        )
+
+    probabilities = model.predict_proba([cleaned_text])[0]
+    classes = list(model.classes_)
+
+    ai_index = classes.index("ai")
+    human_index = classes.index("human")
+
+    ai_score = float(probabilities[ai_index]) * 100
+    human_score = float(probabilities[human_index]) * 100
+
     return {
         "prediction": prediction,
+        "ai_score": ai_score,
+        "human_score": human_score,
         "status": "experimental"
     }

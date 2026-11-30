@@ -412,12 +412,11 @@ elif page == "Text Analysis":
 
                 st.markdown("### ◈ DETECTION ENGINE")
 
-                try:
+                               try:
                     result = predict_text(cleaned_text)
-
                     prediction = result["prediction"]
 
-                           if prediction == "ai":
+                    if prediction == "ai":
                         st.warning(
                             "MODEL RESULT: AI-LIKE WRITING PATTERNS"
                         )
@@ -426,43 +425,17 @@ elif page == "Text Analysis":
                             "MODEL RESULT: HUMAN-LIKE WRITING PATTERNS"
                         )
 
-                    st.caption(
-                        "Experimental classification only. "
-                        "This result is not proof of authorship."
-                    )
+                    st.markdown("### ◈ CLASSIFICATION SCORES")
 
-                except FileNotFoundError:
-                    st.info(
-                        "DETECTION ENGINE: Awaiting trained model. "
-                        "No AI detection result is available yet."
-                    )
+                    col1, col2 = st.columns(2)
 
-                except Exception as error:
-                    st.error(
-                        f"DETECTION ERROR: {error}"
-                    )
+                    with col1:
+                        st.metric("AI-LIKE SCORE", f"{result['ai_score']:.2f}%")
+                        st.progress(result["ai_score"] / 100)
 
-            except Exception as error:
-                st.error(f"PROCESSING ERROR: {error}")
-
-
-# ==========================================
-# MODEL COMPARISON PAGE
-# ==========================================
-
-elif page == "Model Comparison":
-
-    st.markdown("""
-    <div class="panel-heading">◈ MODEL DEVELOPMENT CENTER</div>
-    """, unsafe_allow_html=True)
-
-    st.write(
-        "VERITEXT will compare two different machine-learning approaches."
-    )
-
-    col1, col2 = st.columns(2)
-
-    with col1:
+                    with col2:
+                        st.metric("HUMAN-LIKE SCORE", f"{result['human_score']:.2f}%")
+                        st.progress(result["human_score"] / 100)
 
         st.markdown("""
         <div class="panel">

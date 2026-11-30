@@ -1,0 +1,8 @@
+
+text,label,language,group_id,genre,generator
+"Example human-written English text goes here.",human,en,group001,essay,human_source
+"Example AI-generated English text goes here.",ai,en,group002,essay,example_generator
+"Halimbawa ng tekstong isinulat ng tao.",human,fil,group003,essay,human_source
+"Halimbawa ng tekstong ginawa ng AI.",ai,fil,group004,essay,example_generator
+"Example ng Taglish na isinulat ng tao.",human,tl_en,group005,essay,human_source
+"Example ng Taglish na ginawa ng AI.",ai,tl_en,group006,essay,example_generator

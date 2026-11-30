@@ -340,9 +340,8 @@ if page == "Dashboard":
         """, unsafe_allow_html=True)
 
     st.info(
-        "The detection models are still being developed. "
-        "No AI detection scores are available yet."
-    )
+      "VERITEXT BASELINE MODEL IS TRAINED AND CONNECTED.
+       Current detection results are experimental and based on English-language training data."
 
 
 

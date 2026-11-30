@@ -1,19 +1,19 @@
 
 from pathlib import Path
+import sys
 import joblib
 import pandas as pd
 
 from sklearn.model_selection import GroupShuffleSplit
 from sklearn.metrics import classification_report, confusion_matrix
 
-import sys
-sys.path.append(str(Path(__file__).resolve().parent.parent))
+# Locate the project root
+ROOT = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(ROOT))
 
 from detector.baseline_model import build_baseline_model
 from detector.preprocessing import preprocess_text
 
-
-ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data" / "cleaned_dataset.csv"
 MODEL_DIR = ROOT / "models"
 MODEL_FILE = MODEL_DIR / "baseline_model.joblib"
@@ -44,15 +44,11 @@ def train():
     df = df[df["text"].str.len() > 0]
 
     if df["label"].nunique() != 2:
-        print("ERROR: Dataset needs both human and ai examples.")
+        print("ERROR: Dataset needs both human and AI examples.")
         return
 
     if len(df) < 100 or df["group_id"].nunique() < 10:
         print("NOT ENOUGH DATA TO TRAIN.")
-        print("For this initial experiment, add at least:")
-        print("- 100 labeled samples")
-        print("- 10 distinct group IDs")
-        print("More data will be needed for meaningful evaluation.")
         return
 
     splitter = GroupShuffleSplit(
@@ -68,12 +64,8 @@ def train():
     train_df = df.iloc[train_idx]
     test_df = df.iloc[test_idx]
 
-    if train_df["label"].nunique() != 2:
-        print("ERROR: Training split must contain both labels.")
-        return
-
-    if test_df["label"].nunique() != 2:
-        print("ERROR: Test split must contain both labels.")
+    if train_df["label"].nunique() != 2 or test_df["label"].nunique() != 2:
+        print("ERROR: Both splits must contain human and AI examples.")
         return
 
     model = build_baseline_model()
@@ -83,7 +75,7 @@ def train():
 
     predictions = model.predict(test_df["text"])
 
-    print("\nEVALUATION RESULTS")
+    print("\nEXPERIMENTAL EVALUATION")
     print("-" * 45)
     print(classification_report(
         test_df["label"],
@@ -98,12 +90,12 @@ def train():
         labels=["human", "ai"]
     ))
 
-    MODEL_DIR.mkdir(exist_ok=True)
+    MODEL_DIR.mkdir(parents=True, exist_ok=True)
     joblib.dump(model, MODEL_FILE)
 
     print("\nModel saved to:", MODEL_FILE)
     print("Training completed.")
-    print("These results are experimental, not proof of authorship.")
+    print("Results are experimental, not proof of authorship.")
 
 
 if __name__ == "__main__":

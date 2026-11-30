@@ -483,7 +483,7 @@ elif page == "Model Comparison":
             A multilingual transformer model
             for advanced text classification.
             </p>
-            <p style="color:#51dfff;">STATUS: NOT TRAINED</p>
+            <p style="color:#51dfff;">STATUS: TRAINED — EXPERIMENTAL</p>
         </div>
         """, unsafe_allow_html=True)
 

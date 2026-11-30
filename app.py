@@ -255,7 +255,7 @@ with st.sidebar:
     <div class="status-bar">
         ● INTERFACE ONLINE<br><br>
         ● PREPROCESSING READY<br><br>
-        ● AI MODEL: IN DEVELOPMENT
+        ● MODEL A: TRAINED — EXPERIMENTAL
     </div>
     """, unsafe_allow_html=True)
 

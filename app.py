@@ -417,14 +417,14 @@ elif page == "Text Analysis":
 
                     prediction = result["prediction"]
 
-                    if prediction == "ai":
-    st.warning(
-        "MODEL RESULT: AI-LIKE WRITING PATTERNS"
-    )
-else:
-    st.success(
-        "MODEL RESULT: HUMAN-LIKE WRITING PATTERNS"
-    )
+                           if prediction == "ai":
+                        st.warning(
+                            "MODEL RESULT: AI-LIKE WRITING PATTERNS"
+                        )
+                    else:
+                        st.success(
+                            "MODEL RESULT: HUMAN-LIKE WRITING PATTERNS"
+                        )
 
                     st.caption(
                         "Experimental classification only. "
